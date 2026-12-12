@@ -1,0 +1,358 @@
+/* ===== CraveBite Login / Signup (self-contained, all classes prefixed cba-) ===== */
+.cba-body {
+    --gold: #f0bf4c;
+    --gold-l: #f7d67c;
+    --cream: #fff4e6;
+    --card-dark: #3a0c15;
+    margin: 0;
+    min-height: 100vh;
+    background: #2a0a10;
+    color: #ffffff;
+    font-family: "Fira Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+}
+.cba-body *, .cba-body *::before, .cba-body *::after { box-sizing: border-box; }
+.cba-body h2, .cba-body p { margin: 0; }
+.cba-body a { color: inherit; text-decoration: none; }
+.cba-body button, .cba-body input, .cba-body select { font-family: inherit; }
+.cba-icon { width: 1em; height: 1em; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+
+/* ---------- full-screen photo scene ---------- */
+.cba-scene {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 120px 5.5% 40px;
+    isolation: isolate;
+}
+.cba-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-size: cover;
+    background-position: 25% center;
+    background-repeat: no-repeat;
+    background-color: #2a0a10;
+}
+.cba-bg-login  { background-image: url("../images/pizza-login.jpg"); }
+.cba-bg-signup { background-image: url("../images/paneer-salad.jpg"); }
+.cba-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(35,5,10,.68) 0%, rgba(35,5,10,.12) 30%, rgba(35,5,10,.12) 65%, rgba(35,5,10,.72) 100%),
+        linear-gradient(90deg, rgba(60,10,20,.10) 0%, rgba(60,10,20,.30) 55%, rgba(60,10,20,.55) 100%),
+        rgba(120,20,30,.14);
+}
+
+/* ---------- header ---------- */
+.cba-header {
+    position: absolute;
+    top: 28px;
+    left: 5.5%;
+    right: 5.5%;
+    z-index: 5;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+.cba-brand {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 8px;
+    align-items: center;
+    justify-items: center;
+}
+.cba-brand .cba-hat {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
+    width: 74px;
+    height: 74px;
+    margin-top: -4px;
+    color: var(--gold);
+    transform: rotate(-10deg);
+    filter: drop-shadow(0 4px 14px rgba(240,191,76,.35));
+}
+.cba-brand-name {
+    grid-column: 2;
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.5px;
+    color: #fff;
+    text-shadow: 0 4px 18px rgba(0,0,0,.5);
+}
+.cba-brand-name em { font-style: normal; color: var(--gold); }
+.cba-tagline {
+    grid-column: 2;
+    margin-top: 4px;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--gold-l);
+}
+.cba-swoosh {
+    grid-column: 2;
+    width: 190px;
+    height: 14px;
+    margin-top: 4px;
+}
+.cba-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 1.12rem;
+    font-weight: 500;
+    color: var(--gold-l);
+    transition: color .2s ease, transform .2s ease;
+}
+.cba-back:hover { color: #fff; transform: translateX(-2px); }
+.cba-back .cba-icon { width: 1.35em; height: 1.35em; color: var(--gold); }
+
+/* ---------- glass card ---------- */
+.cba-card {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    padding: 70px 38px 30px;
+    text-align: center;
+    border: 1.5px solid rgba(240,191,76,.85);
+    border-radius: 28px;
+    background: linear-gradient(160deg, rgba(92,20,34,.80), rgba(46,8,16,.88));
+    box-shadow: 0 26px 70px rgba(0,0,0,.5), 0 0 34px rgba(240,191,76,.16), inset 0 0 28px rgba(240,191,76,.05);
+    -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+    animation: cbaAppear .65s ease both;
+}
+.cba-card-top {
+    position: absolute;
+    top: -15px;
+    left: 34px;
+    right: 34px;
+    height: 72px;
+    display: flex;
+    align-items: flex-start;
+}
+.cba-card-top i { flex: 1; height: 1px; margin-top: 45px; }
+.cba-card-top i:first-child { background: linear-gradient(90deg, transparent, var(--gold)); }
+.cba-card-top i:last-child  { background: linear-gradient(270deg, transparent, var(--gold)); }
+.cba-badge {
+    width: 72px;
+    height: 72px;
+    margin: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--card-dark);
+    border: 1.5px solid rgba(240,191,76,.9);
+    box-shadow: 0 0 18px rgba(240,191,76,.25);
+    color: var(--gold);
+}
+.cba-badge .cba-icon { width: 44px; height: 44px; transform: rotate(-6deg); }
+
+.cba-card h2 {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: 2.7rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #fff;
+}
+.cba-card h2 span { color: var(--gold); }
+.cba-subtitle { margin: 10px 0 18px; font-size: 1.08rem; color: #f6e8de; }
+
+.cba-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 24px;
+    color: var(--gold);
+}
+.cba-divider i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(240,191,76,.95)); }
+.cba-divider i:last-child { background: linear-gradient(270deg, transparent, rgba(240,191,76,.95)); }
+.cba-divider .cba-icon { width: 32px; height: 32px; }
+
+/* ---------- form ---------- */
+.cba-form { margin: 0; }
+.cba-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 56px;
+    margin-bottom: 18px;
+    padding: 0 16px;
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 11px;
+    background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
+    transition: border-color .25s ease, background .25s ease, box-shadow .25s ease;
+}
+.cba-field:focus-within {
+    border-color: var(--gold);
+    background: rgba(255,255,255,.11);
+    box-shadow: 0 0 0 3px rgba(240,191,76,.15);
+}
+.cba-field > .cba-icon { width: 24px; height: 24px; color: #fff; }
+.cba-field input, .cba-field select {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 1.05rem;
+}
+.cba-field input::placeholder { color: rgba(255,255,255,.72); }
+.cba-field input:-webkit-autofill {
+    -webkit-text-fill-color: #fff;
+    -webkit-box-shadow: 0 0 0 40px #4a1520 inset;
+    caret-color: #fff;
+}
+.cba-field select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    padding-right: 28px;
+}
+.cba-field select:invalid { color: rgba(255,255,255,.72); }
+.cba-field select option { background: #4a1520; color: #fff; }
+.cba-field .cba-chevron {
+    position: absolute;
+    right: 16px;
+    width: 20px;
+    height: 20px;
+    color: #fff;
+    pointer-events: none;
+}
+.cba-eye {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    transition: color .2s ease;
+}
+.cba-eye:hover { color: var(--gold-l); }
+.cba-eye .cba-icon { width: 24px; height: 24px; }
+
+.cba-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 58px;
+    margin-top: 4px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #f9db84 0%, #f0b93f 100%);
+    color: #2a1406;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(240,185,63,.30), inset 0 1px 0 rgba(255,255,255,.45);
+    transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+.cba-submit:hover { transform: translateY(-3px); filter: brightness(1.06); box-shadow: 0 14px 32px rgba(240,185,63,.45); }
+.cba-submit .cba-icon { width: 22px; height: 22px; }
+
+/* ---------- links inside card ---------- */
+.cba-or {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 22px 0 16px;
+    font-weight: 500;
+    color: #fff;
+}
+.cba-or::before, .cba-or::after { content: ""; flex: 1; height: 1px; }
+.cba-or::before { background: linear-gradient(90deg, transparent, rgba(240,191,76,.8)); }
+.cba-or::after  { background: linear-gradient(270deg, transparent, rgba(240,191,76,.8)); }
+
+.cba-switch { margin: 18px 0 14px; font-size: 1.1rem; color: #fff; }
+.cba-or + .cba-switch { margin-top: 0; }
+.cba-switch a { margin-left: 6px; font-weight: 500; color: var(--gold-l); transition: color .2s ease; }
+.cba-switch a:hover { color: #fff; }
+
+.cba-home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: .95rem;
+    color: var(--gold-l);
+    transition: color .2s ease, transform .2s ease;
+}
+.cba-home-link:hover { color: #fff; transform: translateY(-2px); }
+.cba-home-link .cba-icon { width: 1.25em; height: 1.25em; color: var(--gold); }
+
+/* ---------- signup card (6 fields, slightly tighter) ---------- */
+.cba-card-signup { padding-top: 68px; padding-bottom: 26px; }
+.cba-card-signup h2 { font-size: 2.45rem; }
+.cba-card-signup .cba-subtitle { margin: 8px 0 14px; }
+.cba-card-signup .cba-divider { margin-bottom: 18px; }
+.cba-card-signup .cba-field { height: 52px; margin-bottom: 14px; }
+.cba-card-signup .cba-submit { height: 56px; margin-top: 2px; }
+.cba-card-signup .cba-switch { margin: 16px 0 12px; }
+
+@keyframes cbaAppear {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- short laptop screens ---------- */
+@media (max-height: 820px) and (min-width: 901px) {
+    .cba-scene { padding-top: 100px; padding-bottom: 24px; }
+    .cba-brand .cba-hat { width: 60px; height: 60px; }
+    .cba-brand-name { font-size: 2.9rem; }
+    .cba-tagline { font-size: 1.05rem; }
+    .cba-swoosh { width: 160px; }
+    .cba-card { padding-top: 62px; padding-bottom: 22px; }
+    .cba-card h2 { font-size: 2.2rem; }
+    .cba-subtitle { margin: 6px 0 12px; font-size: 1rem; }
+    .cba-divider { margin-bottom: 16px; }
+    .cba-field { height: 48px; margin-bottom: 12px; }
+    .cba-submit { height: 52px; font-size: 1.12rem; }
+    .cba-or { margin: 16px 0 12px; }
+    .cba-switch { margin: 12px 0 10px; font-size: 1rem; }
+    .cba-card-signup { padding-top: 62px; padding-bottom: 20px; }
+    .cba-card-signup h2 { font-size: 2.1rem; }
+    .cba-card-signup .cba-subtitle { margin: 6px 0 10px; }
+    .cba-card-signup .cba-divider { margin-bottom: 12px; }
+    .cba-card-signup .cba-field { height: 44px; margin-bottom: 9px; }
+    .cba-card-signup .cba-submit { height: 48px; }
+    .cba-card-signup .cba-switch { margin: 10px 0 8px; }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) { .cba-scene { padding-right: 4%; } }
+@media (max-width: 900px) {
+    .cba-scene { justify-content: center; padding: 170px 18px 40px; }
+    .cba-bg::after { background: linear-gradient(180deg, rgba(30,7,12,.72), rgba(30,7,12,.84)); }
+    .cba-brand .cba-hat { width: 54px; height: 54px; }
+    .cba-brand-name { font-size: 2.7rem; }
+    .cba-tagline { font-size: 1rem; }
+    .cba-swoosh { width: 150px; }
+}
+@media (max-width: 520px) {
+    .cba-header { top: 16px; left: 16px; right: 16px; }
+    .cba-brand .cba-hat { width: 40px; height: 40px; }
+    .cba-brand-name { font-size: 2rem; }
+    .cba-tagline { font-size: .82rem; }
+    .cba-swoosh { width: 110px; height: 10px; }
+    .cba-back { font-size: .85rem; margin-top: 6px; }
+    .cba-scene { padding: 140px 14px 32px; }
+    .cba-card { padding: 62px 20px 26px; border-radius: 22px; }
+    .cba-card-top { left: 18px; right: 18px; }
+    .cba-card h2, .cba-card-signup h2 { font-size: 2rem; }
+}@charset "UTF-8";
